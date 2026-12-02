@@ -1,0 +1,429 @@
+/* Evora theme: light blue + white gradient with glow */
+:root {
+  --surface: #050505;
+  --surface-soft: #121214;
+  --surface-raised: rgba(255, 255, 255, 0.05);
+  --text-strong: #ffffff;
+  --text-muted: #a1a1aa;
+  --border: rgba(255, 255, 255, 0.12);
+
+  --accent: #ffffff;
+  --brand: #ffffff;
+  --brand-text: #ffffff;
+  --accent-light: #ffffff;
+  --accent-text: #000000;
+  --accent-soft: rgba(255, 255, 255, 0.16);
+  --green: #ffffff;
+  --green-bright: #ffffff;
+
+  --sidebar-bg: rgba(6, 6, 7, 0.82);
+  --frame-bg: rgba(6, 6, 7, 0.6);
+
+  --evora-gradient: linear-gradient(135deg, #ffffff 0%, #e4e4e7 45%, #ffffff 100%);
+  --evora-gradient-soft: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+  --evora-glow: 0 0 18px rgba(255, 255, 255, 0.45), 0 0 42px rgba(255, 255, 255, 0.18);
+  --evora-glow-strong: 0 0 22px rgba(255, 255, 255, 0.7), 0 0 60px rgba(255, 255, 255, 0.35);
+  --evora-card-bg: linear-gradient(160deg, rgba(28, 28, 31, 0.62) 0%, rgba(12, 12, 13, 0.72) 100%);
+  --evora-card-border: rgba(255, 255, 255, 0.14);
+  --rail-width: 64px;
+  --header-height: 44px;
+
+  color: var(--text-strong);
+  background: var(--surface);
+}
+
+.app-shell { background: radial-gradient(120% 90% at 0% 0%, #1a1a1d 0%, #0b0b0c 42%, #050505 100%); }
+.app-shell::after {
+  background:
+    radial-gradient(55% 50% at 12% 8%, rgba(255, 255, 255, 0.16), transparent 70%),
+    radial-gradient(45% 45% at 95% 20%, rgba(255, 255, 255, 0.06), transparent 70%),
+    radial-gradient(60% 55% at 25% 100%, rgba(200, 200, 205, 0.18), transparent 72%);
+}
+
+/* Window header */
+.app-shell > .window-header.window-header-shell {
+  left: var(--rail-width);
+  height: var(--header-height);
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.window-header-shell .frame-tab-arrows { display: none; }
+.window-header-shell .frame-title {
+  left: 24px;
+  transform: translateY(-50%);
+  color: var(--text-strong);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.window-header-shell .frame-right-actions { top: 5px; }
+.frame-player-status strong { color: #fff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.6); }
+.online-dot { background: #ffffff; box-shadow: 0 0 8px #ffffff, 0 0 16px rgba(255, 255, 255, 0.6); }
+.frame-actions-divider { background: rgba(255, 255, 255, 0.14); }
+
+/* Left icon rail */
+.workspace { inset: 0; }
+.app-sidebar {
+  inset: 0 auto 0 0;
+  width: var(--rail-width);
+  max-width: none;
+  padding: 14px 0 14px;
+  transform: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 9, 0.92) 0%, rgba(5, 5, 6, 0.88) 100%);
+  box-shadow: 1px 0 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.app-sidebar-brand {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
+  transition: transform 220ms var(--ease-spring), filter 220ms var(--ease-spring);
+}
+.app-sidebar-brand:hover { transform: scale(1.08); filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.85)); }
+.app-sidebar-nav { flex-direction: column; gap: 6px; padding: 0; margin-top: 10px; }
+.app-sidebar-item { width: 42px; height: 42px; padding: 0; border-radius: 12px; }
+.app-sidebar-item .nav-icon { color: var(--text-muted); }
+.app-sidebar-item:hover .nav-icon { color: #ffffff; }
+.app-sidebar-item.active .nav-icon { color: #fff; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9)); }
+.nav-active-bg {
+  border-radius: 12px;
+  background: var(--evora-gradient-soft);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), var(--evora-glow);
+}
+.app-sidebar-footer { position: relative; margin-top: auto; padding: 0; flex-direction: column; }
+.app-sidebar-profile {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: var(--evora-gradient-soft);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+  transition: box-shadow 200ms var(--ease-spring), transform 200ms var(--ease-spring);
+}
+.app-sidebar-profile:hover { transform: scale(1.06); box-shadow: var(--evora-glow-strong); }
+.app-sidebar-menu { top: auto; bottom: 0; left: calc(100% + 12px); }
+.app-sidebar-menu-user { padding: 7px 9px 8px; font-size: 12px; font-weight: 700; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 4px; }
+.frame-player-menu { border-color: var(--evora-card-border); background: linear-gradient(160deg, #1a1a1d, #0c0c0d); box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(255, 255, 255, 0.12); }
+.frame-player-menu button:hover { color: #fff; background: rgba(255, 255, 255, 0.14); }
+
+/* Content area */
+.content, .content.content-play { position: fixed; inset: var(--header-height) 0 0 var(--rail-width); padding: 6px 24px 24px; }
+.content-header { display: none; }
+
+/* Shared card */
+.evora-card {
+  position: relative;
+  border: 1px solid var(--evora-card-border);
+  border-radius: 10px;
+  background: var(--evora-card-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 40px rgba(0, 0, 0, 0.3), 0 0 32px rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.evora-gradient-text {
+  background: var(--evora-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.55));
+}
+.evora-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #e4e4e7; }
+.evora-empty { grid-column: 1 / -1; display: grid; place-items: center; min-height: 120px; color: var(--text-muted); font-size: 13px; }
+
+/* Home */
+.evora-home { display: flex; flex-direction: column; gap: 10px; height: calc(100vh - var(--header-height) - 30px); min-height: 460px; }
+.evora-hero {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--evora-card-border);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 40px rgba(255, 255, 255, 0.12);
+}
+.evora-hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.evora-hero-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 5, 6, 0.85) 0%, rgba(5, 5, 6, 0.15) 45%, transparent 70%); }
+.evora-hero-copy { position: absolute; left: 24px; bottom: 18px; display: flex; flex-direction: column; gap: 2px; }
+.evora-hero-copy h2 { margin: 0; font-family: var(--font-header); font-size: 40px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.05; }
+
+.evora-home-row { flex: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 0.6fr); gap: 10px; }
+.evora-shop-card { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.evora-card-title { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 0 2px; color: var(--text-strong); font-size: 13px; font-weight: 700; }
+.evora-card-title .material-symbols-outlined { font-size: 17px; color: #e4e4e7; }
+.evora-card-title:hover { color: #fff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.7); }
+.evora-shop-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.evora-shop-item {
+  position: relative;
+  height: 122px;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(160deg, #1c1c1f, #0e0e10);
+  text-align: left;
+  transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease), transform 200ms var(--ease-spring);
+}
+.evora-shop-item:hover { border-color: rgba(255, 255, 255, 0.4); box-shadow: var(--evora-glow); transform: translateY(-2px); }
+.evora-shop-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center top; }
+.evora-shop-item-info { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; gap: 2px; padding: 22px 10px 8px; background: linear-gradient(0deg, rgba(5, 5, 6, 0.92), transparent); }
+.evora-shop-item-info strong { color: #fff; font-size: 12px; font-weight: 700; }
+.evora-shop-item-info span { color: var(--text-muted); font-size: 11px; }
+
+.evora-play-card { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.evora-play-title { margin: 0; font-family: var(--font-header); font-size: 22px; font-weight: 900; color: #fff; text-shadow: 0 0 16px rgba(255, 255, 255, 0.45); }
+.evora-play-meta { margin: 4px 0 0; color: var(--text-muted); font-size: 12px; }
+.evora-play-status { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-size: 12px; color: var(--text-muted); }
+.evora-play-status strong { color: var(--text-strong); font-weight: 700; }
+.evora-play-status strong.is-online { color: #e4e4e7; text-shadow: 0 0 10px rgba(255, 255, 255, 0.7); }
+.evora-play-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  border-radius: 8px;
+  color: #000000;
+  font-size: 14px;
+  font-weight: 800;
+  background: var(--evora-gradient);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), var(--evora-glow);
+  transition: transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-spring), filter 220ms var(--ease-spring);
+}
+.evora-play-button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--evora-glow-strong); }
+.evora-play-button:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+.evora-play-button:disabled { cursor: not-allowed; opacity: 0.5; box-shadow: none; }
+
+/* Leaderboard */
+.evora-leaderboard { padding: 18px; gap: 14px; }
+.evora-section-title { margin: 0; font-family: var(--font-header); font-size: 17px; font-weight: 800; color: #fff; }
+.evora-section-sub { margin: 3px 0 0; color: var(--text-muted); font-size: 12px; }
+.evora-leaderboard .lb-filters { justify-content: flex-start; }
+.evora-table-head {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) repeat(3, 100px);
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.evora-table-head span:nth-child(n+3) { text-align: center; }
+.evora-leaderboard .shop-center { min-height: 180px; gap: 8px; }
+.evora-empty-icon { font-size: 30px; color: #e4e4e7; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)); }
+.evora-empty-title { color: #fff; font-size: 13px; }
+.evora-leaderboard .lb-row { background: rgba(16, 16, 18, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); }
+.evora-leaderboard .lb-search { background: rgba(12, 12, 13, 0.7); border-color: rgba(255, 255, 255, 0.14); }
+
+/* Buttons and accents */
+.primary,
+.login-box .login-button,
+.login-screen .primary {
+  color: #000000;
+  text-shadow: none;
+  background: var(--evora-gradient);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), var(--evora-glow);
+}
+.primary:hover:not(:disabled),
+.login-box .login-button:hover:not(:disabled),
+.login-screen .primary:hover:not(:disabled) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--evora-glow-strong); }
+.play-now-button { color: #000000; background: var(--evora-gradient); box-shadow: var(--evora-glow); }
+.play-now-button:hover:not(:disabled) { color: #000000; background: var(--evora-gradient); box-shadow: var(--evora-glow-strong); }
+.lb-filter.active,
+.leaderboard .lb-filter.active { color: #000000; background: var(--evora-gradient); border-color: transparent; box-shadow: var(--evora-glow); }
+.logo-container .logo { filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.6)); }
+.logo-container .welcome-text {
+  background: var(--evora-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.login-screen { background: radial-gradient(120% 90% at 0% 0%, #1a1a1d 0%, #0b0b0c 42%, #050505 100%); }
+
+@media (max-width: 860px) {
+  .evora-home-row { grid-template-columns: 1fr; }
+  .evora-home { height: auto; }
+}
+
+.evora-card.evora-leaderboard {
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.evora-leaderboard .evora-table-head { background: transparent; }
+.evora-leaderboard .lb-search { background: transparent; box-shadow: none; }
+html .evora-leaderboard .lb-search,
+html .evora-leaderboard .lb-search:focus-within {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+html .evora-leaderboard .lb-search:focus-within { border-color: rgba(255, 255, 255, 0.45) !important; box-shadow: 0 0 16px rgba(255, 255, 255, 0.18) !important; }
+html .evora-leaderboard .lb-search::before,
+html .evora-leaderboard .lb-search::after { display: none !important; }
+html .evora-leaderboard .lb-search-btn { background: transparent; border-color: rgba(255, 255, 255, 0.2); }
+
+/* Login background */
+html .login-screen {
+  grid-template-columns: 43% 57%;
+  background:
+    linear-gradient(90deg, rgba(5, 5, 6, 0.94) 0%, rgba(5, 5, 6, 0.78) 34%, rgba(5, 5, 6, 0.3) 62%, rgba(5, 5, 6, 0.12) 100%),
+    url('/Content/Texture/UI/Backgrounds/LoginBackground.jpg') center / cover no-repeat;
+}
+html .login-screen > .ambient-background { display: none; }
+html .logo-container .logo { width: 132px; height: 132px; margin-bottom: 10px; }
+
+/* Black nav + white glow */
+html .app-sidebar {
+  background: linear-gradient(180deg, #050505 0%, #000 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 1px 0 24px rgba(0, 0, 0, 0.6);
+}
+html .app-sidebar-brand { filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55)); }
+html .app-sidebar-brand:hover { filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.9)); }
+html .app-sidebar-item {
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+html .app-sidebar-item .nav-icon { color: rgba(255, 255, 255, 0.55); }
+html .app-sidebar-item:hover { border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 0 12px rgba(255, 255, 255, 0.22); }
+html .app-sidebar-item:hover .nav-icon { color: #fff; }
+html .app-sidebar-item.active .nav-icon { color: #fff; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95)); }
+html .nav-active-bg {
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.12), 0 0 14px rgba(255, 255, 255, 0.45), 0 0 32px rgba(255, 255, 255, 0.18);
+}
+html .app-sidebar-profile { background: #000; border: 1px solid rgba(255, 255, 255, 0.2); }
+html .app-sidebar-profile:hover { box-shadow: 0 0 14px rgba(255, 255, 255, 0.45); }
+
+/* White login button */
+html .login-screen .primary,
+html .login-box .login-button {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.45), 0 0 42px rgba(255, 255, 255, 0.18);
+}
+html .login-screen .primary:hover:not(:disabled) {
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.7), 0 0 56px rgba(255, 255, 255, 0.28);
+}
+
+/* White hover states (no blue) */
+html :is(button, a, input, select, textarea, label, [role="button"], .avatar, .evora-shop-item, .setting-row, .lb-row):is(:hover, :focus-visible) {
+  --accent: #ffffff;
+  --brand: #ffffff;
+  --accent-light: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.14);
+  --evora-gradient: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+  --evora-gradient-soft: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+  --evora-glow: 0 0 18px rgba(255, 255, 255, 0.45), 0 0 42px rgba(255, 255, 255, 0.18);
+  --evora-glow-strong: 0 0 22px rgba(255, 255, 255, 0.7), 0 0 60px rgba(255, 255, 255, 0.3);
+}
+html .frame-player-menu button:hover { background: rgba(255, 255, 255, 0.1); }
+html .evora-card-title:hover { text-shadow: 0 0 10px rgba(255, 255, 255, 0.7); }
+html .evora-shop-item:hover { border-color: rgba(255, 255, 255, 0.4); }
+html .evora-play-button:hover:not(:disabled),
+html .play-now-button:hover:not(:disabled) { color: #000; background: #fff; }
+html .evora-leaderboard .lb-search:focus-within { border-color: rgba(255, 255, 255, 0.45) !important; box-shadow: 0 0 16px rgba(255, 255, 255, 0.2) !important; }
+
+/* Skip login */
+html .login-skip {
+  width: 100%;
+  height: 46px;
+  margin-top: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+html .login-skip:hover:not(:disabled) { border-color: #fff; box-shadow: 0 0 18px rgba(255, 255, 255, 0.45); }
+html .login-skip:disabled { opacity: 0.5; cursor: default; }
+
+/* Home layout v2 */
+html .evora-home { height: calc(100vh - var(--header-height) - 30px); }
+html .evora-hero { flex: 0 0 50%; min-height: 220px; }
+html .evora-home-row { flex: 1 1 auto; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+html .evora-home-row > .evora-card { height: 100%; }
+
+/* No blue */
+:root { --blue: #ffffff; --blue-bright: #ffffff; }
+
+/* Hero player */
+html .evora-hero-player { position: absolute; top: 12px; right: 40px; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+html .evora-hero-characters { flex: 1 1 auto; min-height: 0; max-width: 46vw; object-fit: contain; filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.25)); }
+html .evora-hero-username {
+  padding: 5px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-family: var(--font-header);
+  font-size: 18px;
+  font-weight: 800;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.25);
+}
+html .evora-hero-characters { -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+
+/* Home top row */
+html .evora-home-top { flex: 0 0 50%; min-height: 220px; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 10px; }
+html .evora-home-top > .evora-hero { flex: none; height: 100%; min-height: 0; }
+html .evora-player-card { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 10px; padding: 14px 12px; overflow: hidden; min-height: 0; }
+html .evora-player-card .evora-hero-characters { flex: 1 1 auto; width: 100%; min-height: 0; max-width: none; object-fit: contain; object-position: center bottom; }
+@media (max-width: 900px) { html .evora-home-top { grid-template-columns: 1fr; } }
+
+/* Player stats */
+html .evora-player-card { justify-content: space-between; }
+html .evora-player-stats { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; flex: 0 0 auto; }
+html .evora-player-stat {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 4px; border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(0, 0, 0, 0.45);
+}
+html .evora-player-stat img { width: 16px; height: 16px; opacity: 0.85; filter: grayscale(1) brightness(2); }
+html .evora-player-stat strong { color: #fff; font-family: var(--font-header); font-size: 16px; font-weight: 800; text-shadow: 0 0 8px rgba(255, 255, 255, 0.45); }
+html .evora-player-stat span { color: var(--text-muted); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Play image card */
+html .evora-play-card { padding: 0; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; min-height: 0; }
+html .evora-play-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms ease; }
+html .evora-play-card:hover .evora-play-art { transform: scale(1.04); }
+html .evora-play-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.1) 55%, transparent 100%); }
+html .evora-play-overlay { position: relative; z-index: 1; width: 100%; padding: 18px; display: flex; justify-content: center; }
+html .evora-play-overlay .evora-play-button { width: auto; min-width: 220px; padding: 0 36px; border-radius: 999px; }
+
+/* Play button corner */
+html .evora-play-card { justify-content: flex-end; align-items: stretch; }
+html .evora-play-overlay { margin-top: auto; padding: 14px; justify-content: flex-end; }
+html .evora-play-overlay .evora-play-button { min-width: 0; width: auto; height: 38px; padding: 0 22px; font-size: 13px; gap: 6px; }
+html .evora-play-overlay .evora-play-button svg { width: 12px; height: 12px; }
+
+html .evora-shop-item { animation: evora-shop-in 420ms ease both; }
+html .evora-shop-item:nth-child(2) { animation-delay: 70ms; }
+@keyframes evora-shop-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+html .evora-shop-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+html .evora-shop-dots button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.25); cursor: pointer; transition: width 200ms ease, background 200ms ease; }
+html .evora-shop-dots button.active { width: 18px; background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, 0.6); }

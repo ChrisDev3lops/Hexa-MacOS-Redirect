@@ -1,0 +1,13 @@
+# Build artifacts
+backend/evora
+backend/data/
+redirect/*.dylib
+redirect/*.download
+launcher/dist/
+launcher/node_modules/
+launcher/src-tauri/target/
+
+# Secrets and local config
+**/.env
+
+.DS_Store
